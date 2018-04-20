@@ -2,14 +2,7 @@
 
 - Dans ce doc l'url de l'API est http://amc-api.fr/V1, c'est purement indicatif mais l'attribut V1 devrait être présent. Cet attribut permettra de changer de version si on le souhaite (V2) sans casser la compatibilité descendante.
 - Toutes les transactions sont faites en POST. On ne peut donc pas se baser sur la méthode pour déterminer l'action
-  - habituellement une API REST se comporte comme suit :
-    - [GET] /user -> retourne tous les utilisateurs
-    - [GET] /user/{id} -> retourne un utilisateur
-    - [POST] /user -> créé un nouvel utilisatuer
-    - [PUT] /user/{id} -> met à jour un utilisateur
-    - [DELETE] /user/{id} -> supprime un utilisateur
-    - le choix du pluriel (users) vs (user) singulier est un débat houleux...
-- Il faudra donc être explicite dans l'url appelée
+ 
 
 > une clée globale doit être renseignée dans les settings du plugin mooodle pour le premier echange avec l'API (création de la structure sur l'API)
 > la clé apikey est envoyée dans tous les échanges entre le client et l'API. Cette clé équivaut à l'ID du quiz et assure que la transaction provient d'une source vérifiée.
@@ -65,11 +58,11 @@
   - parameters : [apikey]
   - action de l'API : décompresse le fichier reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
   - return : JSON[status, message, data]
-  - data : {
+  - data : ```{
     'subject' : 'url to subject file',
     'catalog' : 'url to catalog file',
     'correction' : 'url to correction file'
-    }
+    }```
 - Récupération du fichier de définition latex (prepare-source.tex) ?
   - url : http://amc-api.fr/latex/
   - parameters : [apikey]
@@ -110,7 +103,7 @@
 
   - return : JSON[status, message, errors]
 
-    Récupérer les copies
+- Récupérer les copies
 
   - url : http://amc-api.fr/sheet/
 
@@ -120,19 +113,19 @@
 
   - return : JSON[status, message, errors, data]
 
-  - data : {
+  - data : ```{
     'recognized' : number
     'unrecognized': [
     	'url1', 'url2', 'url3' ...
     ]
-    }
+    }```
 
 #### Actions moodle : Association tous / Association un étudiant
 
 - Association tous
 
   - url : http://amc-api.fr/association/associate/all
-  - parameters : [apikey][student_list]
+  - parameters : [apikey, students]
   - action de l'API : associe tous les étudiants / copies
   - return : JSON[status, message, errors]
 
@@ -150,7 +143,7 @@
     - parameters : [apikey]
     - action de l'API : récupère les informations sur les association
     - return : JSON[status, message, errors, data]
-      data : [		
+      data : ```[		
       {
       	"url":"captionurl (image du nom)",
       	"idnumber":"lksjfdljsfd",
@@ -158,7 +151,7 @@
       },
       ...
 
-    ]
+    ]```
 
 #### Actions moodle : Notation / Notation récupérer les fichiers / Notation récupérer les statistiques
 
@@ -172,23 +165,23 @@
   - parameters : [apikey]
   - action de l'API : renvoie les liens vers les fichiers
   - return : JSON[status, message, errors, data]
-  - data : {
-    'csv' : 'url vers le fichier csv',
-    'ods' : 'url vers le fichier ods',
-    'apogee' : 'url vers le fichier apogee'
-    }
-- Récupérer les stats X
+  - data : ```{
+    'csv' : 'url d'action vers le fichier csv',
+    'ods' : 'url d'action vers le fichier ods',
+    'apogee' : 'url d'action vers le fichier apogee'
+    }```
+- Récupérer les stats
   - url : http://amc-api.fr/grading/stats
   - parameters : [apikey]
   - action de l'API : calcule les statistiques sur les résultats
   - return : JSON[status, message, errors, data]
-  - data : {
+  - data : ```{
     'workforce' : number of students,
     'mean' : mean of notes,
     'median' : notes median,
     'mode' : notes mode, (?)
     'range' : 'note la plus basse - note la plus haute'
-    }
+    }```
 
 #### Actions moodle : Correction / Correction lien vers le fichier des corrections /  Correction liste des corrections
 
@@ -217,7 +210,7 @@
 
   - return : JSON[status, message, errors, data]
 
-  - data : [
+  - data : ```[
 
     {
     	"url":"url copie PDf OU captionurl (image du nom)",
@@ -226,23 +219,7 @@
     	"type":"auto/manual/none"
     }
 
-  ]
-
-#### MISC
-
-=> get_amcquiz_latex_file
-
-- modification des settings du quiz (mod_form.php). J'ai sélectionné uselatexfile mais je n'ai pas associé de fichier...
-  -> si je suis dans le cas où je créé une instance le fichier doit être présent
-  -> si je suis dans le cas où j'update une instance le fichier doit être présent si aucun fichier de définition du quiz (ie preapre-source.tex) existe côté API
-  -> d'où le besoin d'avoir une méthode qui vérifie si un fichier existe pour un quiz donné
-  - url : http://amc-api.fr/quiz/latex
-  - parameters : [apikey]
-  - action de l'API : cherche le fichier latex de définition du quiz (ie prepare-source.tex) 
-  - return : JSON[status, message, errors, data]
-    data : {		
-    'url': 'url vers le fichier' / '' si non trouvé 
-    }
+  ]```
 
 
 
