@@ -16,10 +16,10 @@
 
 ### Valeurs de retours
 
-- status : 400, 401, 404, 200
-- message : un message internationalisé OU un message success/error -> la partie affichage à l'utilisateur moodle se fait côté moodle...
-- errors : un array de message d'erreurs... en anglais... ou internationalisés (je ne suis pas sur de l'utilité de ce paramètre de retour... à voir)
-- data : [OPTIONNEL] un array de données si besoin
+- status : 400, 401, 404, 200...
+- message : success | error
+- errors : un array de message d'erreurs en anglais (la cible de ces messages est le développeur ou administrateur)
+- data : [OPTIONNEL] array de données à renvoyer au client
 
 > les fichiers envoyés à l'API sont systématiquements encodés en base64
 
@@ -27,17 +27,17 @@
 
 #### Actions moodle : ajout d'une instance / changement dans les settings de l'instance / suppression d'une instance
 
-- Ajout d'une instance X
+- Ajout d'une instance
   - url : http://amc-api.fr/quiz/add
-  - parameters : [apikey]
+  - parameters : [globalkey, apikey]
   - action de l'API : créé l'arborescence de base d'un projet AMC et créé le lien entre le dossier et la clée
   - return : JSON[status, message, errors]
-- Changement dans les settings de l'instance (appelé uniquement si un fichier latex est choisi dans l'interface moodle ? si oui cette action devrait appeler l'url http://amc-api.fr/quiz/upload/latex)
-  - url : http://amc-api.fr/quiz/upload/latex X
+- Changement dans les settings de l'instance
+  - url : http://amc-api.fr/quiz/upload/latex
   - parameters : [apikey, file]
   - action de l'API : met à jour les informations... cela dit à ce moment là je ne vois que le fichier latex de définition du quiz qui peut être interressant
   - return : JSON[status, message, errors]
-- Suppression d'une instance x
+- Suppression d'une instance
   - url : http://amc-api.fr/quiz/delete
   - parameters : [apikey]
   - action de l'API : supprime le dossier correspondant
@@ -50,17 +50,17 @@
 
 #### Actions moodle : générer les documents / récupérer les documents / récupérer le fichier latex
 
-- Création des documents depuis zip X
+- Création des documents depuis zip
   - url : http://amc-api.fr/document/from/zip
   - parameters : [apikey, zipfile]
   - action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
   - return : JSON[status, message, errors]
-- Création des documents depuis fichier latex uniquement X
+- Création des documents depuis fichier latex uniquement
   - url : http://amc-api.fr/document/from/latex
-  - parameters : [apikey], [nb_version]
+  - parameters : [apikey]
   - action de l'API : créé les documents (sujet / catalogue / correction) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
   - return : JSON[status, message, errors]
-- Récupération des documents X
+- Récupération des documents
   - url : http://amc-api.fr/document/
   - parameters : [apikey]
   - action de l'API : décompresse le fichier reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
@@ -70,7 +70,7 @@
     'catalog' : 'url to catalog file',
     'correction' : 'url to correction file'
     }
-- Récupération du fichier de définition latex (prepare-source.tex) ? X
+- Récupération du fichier de définition latex (prepare-source.tex) ?
   - url : http://amc-api.fr/latex/
   - parameters : [apikey]
   - action de l'API : retourne l'url vers le fichier de définition latex
@@ -81,12 +81,12 @@
 
 - Upload des copies	
 
-  - url : http://amc-api.fr/sheet/upload X
+  - url : http://amc-api.fr/sheet/upload
   - parameters : [apikey, sheets]
   - action de l'API : récupère le fichier et.... 
   - return : JSON[status, message, errors]
 
-- Suppression de toutes les copies X
+- Suppression de toutes les copies
 
   - url : http://amc-api.fr/sheet/delete
   - parameters : [apikey]
@@ -100,7 +100,7 @@
   - action de l'API : supprime toutes les copies non reconnues
   - return : JSON[status, message, errors]
 
-- Suppression des copies non reconnues avec étudiant X
+- Suppression des copies non reconnues avec étudiant
 
   - url : http://amc-api.fr/sheet/delete/unknown/student
 
@@ -110,7 +110,7 @@
 
   - return : JSON[status, message, errors]
 
-    Récupérer les copies	 X
+    Récupérer les copies
 
   - url : http://amc-api.fr/sheet/
 
@@ -162,12 +162,12 @@
 
 #### Actions moodle : Notation / Notation récupérer les fichiers / Notation récupérer les statistiques
 
-- Noter les copies (ici il faudrait peut-être passer les paramètres pour le calcul des notes?) X
+- Noter les copies
   - url : http://amc-api.fr/grading/grade
-  - parameters : [apikey][note–max][arrondi][granularity]
+  - parameters : [apikey, grademax, graderounding, granularity]
   - action de l'API : lance la commande AMC correspondante
   - return : JSON[status, message, errors]
-- Récupérer les fichiers de notation  X
+- Récupérer les fichiers de notation
   - url : http://amc-api.fr/grading/
   - parameters : [apikey]
   - action de l'API : renvoie les liens vers les fichiers
