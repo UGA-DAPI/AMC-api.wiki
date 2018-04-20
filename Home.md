@@ -45,23 +45,24 @@
 
 - Création des documents depuis zip
   - url : http://amc-api.fr/document/from/zip
-  - parameters : [apikey, zipfile]
-  - action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
+  - parameters : [apikey, zipfile, nbversions]
+  - action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction / zip)
   - return : JSON[status, message, errors]
 - Création des documents depuis fichier latex uniquement
   - url : http://amc-api.fr/document/from/latex
-  - parameters : [apikey]
-  - action de l'API : créé les documents (sujet / catalogue / correction) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
+  - parameters : [apikey, nbversions]
+  - action de l'API : créé les documents (sujet / catalogue / correction / zip) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
   - return : JSON[status, message, errors]
 - Récupération des documents
   - url : http://amc-api.fr/document/
   - parameters : [apikey]
-  - action de l'API : décompresse le fichier reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
+  - action de l'API : renvoie les liens d'action pour visualiser les documents
   - return : JSON[status, message, data]
   - data : ```{
-    'subject' : 'url to subject file',
-    'catalog' : 'url to catalog file',
-    'correction' : 'url to correction file'
+    'subject' : 'action url to subject file',
+    'catalog' : 'action url to catalog file',
+    'correction' : 'action url to correction file'
+    'zip' : 'action url to zip file'
     }```
 - Récupération du fichier de définition latex (prepare-source.tex) ?
   - url : http://amc-api.fr/document/latex/
