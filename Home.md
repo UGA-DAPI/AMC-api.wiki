@@ -64,7 +64,7 @@
     'correction' : 'url to correction file'
     }```
 - Récupération du fichier de définition latex (prepare-source.tex) ?
-  - url : http://amc-api.fr/latex/
+  - url : http://amc-api.fr/document/latex/
   - parameters : [apikey]
   - action de l'API : retourne l'url vers le fichier de définition latex
   - return : JSON[status, message, errors, data]
