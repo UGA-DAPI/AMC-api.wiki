@@ -57,7 +57,7 @@
   - return : JSON[status, message, errors]
 - Création des documents depuis fichier latex uniquement X
   - url : http://amc-api.fr/document/from/latex
-  - parameters : [apikey]
+  - parameters : [apikey], [nb_version]
   - action de l'API : créé les documents (sujet / catalogue / correction) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
   - return : JSON[status, message, errors]
 - Récupération des documents X
@@ -132,7 +132,7 @@
 - Association tous
 
   - url : http://amc-api.fr/association/associate/all
-  - parameters : [apikey]
+  - parameters : [apikey][student_list]
   - action de l'API : associe tous les étudiants / copies
   - return : JSON[status, message, errors]
 
@@ -164,7 +164,7 @@
 
 - Noter les copies (ici il faudrait peut-être passer les paramètres pour le calcul des notes?) X
   - url : http://amc-api.fr/grading/grade
-  - parameters : [apikey]
+  - parameters : [apikey][note–max][arrondi][granularity]
   - action de l'API : lance la commande AMC correspondante
   - return : JSON[status, message, errors]
 - Récupérer les fichiers de notation  X
