@@ -45,12 +45,12 @@
 
 - Création des documents depuis zip
   - url : http://amc-api.fr/document/from/zip
-  - parameters : [apikey, zipfile, nbversions]
+  - parameters : [apikey, zipfile]
   - action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction / zip)
   - return : JSON[status, message, errors]
 - Création des documents depuis fichier latex uniquement
   - url : http://amc-api.fr/document/from/latex
-  - parameters : [apikey, nbversions]
+  - parameters : [apikey]
   - action de l'API : créé les documents (sujet / catalogue / correction / zip) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
   - return : JSON[status, message, errors]
 - Récupération des documents
@@ -98,9 +98,9 @@
 
   - url : http://amc-api.fr/sheet/delete/unknown/student
 
-  - parameters : [apikey, studentnumber]
+  - parameters : [apikey, filecode]
 
-  - action de l'API : supprime une copie non reconnue... discrimination par student number ? numéro de copie ? modifier le paramètre en fonction
+  - action de l'API : supprime une copie non reconnue... discrimination par  numéro de copie  modifier le paramètre en fonction
 
   - return : JSON[status, message, errors]
 
