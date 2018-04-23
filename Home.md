@@ -43,6 +43,17 @@
 
 #### Actions moodle : générer les documents / récupérer les documents / récupérer le fichier latex
 
+- Création des documents depuis zip X
+	- url : http://amc-api.fr/document/from/zip
+	- parameters : [apikey, zipfile]
+	- action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
+	- return : JSON[status, message, errors]
+	
+- Création des documents depuis fichier latex uniquement X
+	- url : http://amc-api.fr/document/from/latex
+	- parameters : [apikey]
+	- action de l'API : créé les documents (sujet / catalogue / correction) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
+	- return : JSON[status, message, errors]
 - Création des documents 
   - url : http://amc-api.fr/document/generate
   - parameters : [apikey]
