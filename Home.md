@@ -32,7 +32,7 @@
   - return : JSON[status, message, errors]
 - Suppression d'une instance
   - url : http://amc-api.fr/quiz/delete
-  - parameters : [apikey]
+  - parameters : [apikey, force]
   - action de l'API : supprime le dossier correspondant
   - return : JSON[status, message, errors]
 - Upload du fichier zip
@@ -43,20 +43,9 @@
 
 #### Actions moodle : générer les documents / récupérer les documents / récupérer le fichier latex
 
-- Création des documents depuis zip X
-	- url : http://amc-api.fr/document/from/zip
-	- parameters : [apikey, zipfile]
-	- action de l'API : décompresse le fichier zip reçu (le zip contient un fichier latex + des média si nécessaire), créé les documents (sujet / catalogue / correction)
-	- return : JSON[status, message, errors]
-	
-- Création des documents depuis fichier latex uniquement X
-	- url : http://amc-api.fr/document/from/latex
-	- parameters : [apikey]
-	- action de l'API : créé les documents (sujet / catalogue / correction) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
-	- return : JSON[status, message, errors]
 - Création des documents 
   - url : http://amc-api.fr/document/generate
-  - parameters : [apikey]
+  - parameters : [apikey, force]
   - action de l'API : créé les documents (sujet / catalogue / correction / zip) à partir du fichier latex (si défini dans les settings ce fichier à été envoyé à l'API lors de l'update / création de l'instance) 
   - return : JSON[status, message, errors]
 - Récupération des documents
@@ -79,10 +68,9 @@
 
 #### Actions moodle : upload des copies / suppression de toutes les copies / suppression des copies non reconnues / suppression d'une copie non reconnue
 
-- Upload des copies	
-
+- Upload des copies
   - url : http://amc-api.fr/sheet/upload
-  - parameters : [apikey, sheets]
+  - parameters : [apikey, sheets, has_photocopy, return_url]
   - action de l'API : récupère le fichier et.... 
   - return : JSON[status, message, errors]
 
