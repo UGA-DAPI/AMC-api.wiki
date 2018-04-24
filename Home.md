@@ -163,7 +163,7 @@
   - data : ```{
     'csv' : 'url d'action vers le fichier csv',
     'ods' : 'url d'action vers le fichier ods',
-    'apogee' : 'url d'action vers le fichier apogee'
+    'json' : 'données json qui permettent par exemple de générer le fichier apogee coté client'
     }```
 - Récupérer les stats
   - url : http://amc-api.fr/grading/stats
