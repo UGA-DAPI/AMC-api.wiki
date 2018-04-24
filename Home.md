@@ -159,12 +159,11 @@
 - Récupérer les fichiers de notation
   - url : http://amc-api.fr/grading/
   - parameters : [apikey]
-  - action de l'API : renvoie les liens vers les fichiers
+  - action de l'API : génère les fichiers csv et ods et renvoie les liens vers les fichiers
   - return : JSON[status, message, errors, data]
   - data : ```{
     'csv' : 'url d'action vers le fichier csv',
-    'ods' : 'url d'action vers le fichier ods',
-    'json' : 'données json qui permettent par exemple de générer le fichier apogee coté client'
+    'ods' : 'url d'action vers le fichier ods'
     }```
 - Récupérer les stats
   - url : http://amc-api.fr/grading/stats
@@ -216,6 +215,18 @@
     }
 
   ]```
+
+### action download de fichiers
+
+> à partir d'une url d'action construite dynamiquement on permet au client de télécharger certains fichiers
+
+  - url : /download/{path} où path est construit dynamiquement
+
+  - parameters : [apikey]
+
+  - action de l'API : retourne le fichier demandé dans le header de la réponse (attachment)
+
+  - return : JSON[status, message, errors]
 
 
 
