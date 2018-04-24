@@ -175,10 +175,10 @@
 ```json
 [
       {
-        'key' : '12345',
-        'name' : 'Amrco Lopo',
-        'copy' : '1_2',
-        'total_score': 10
+        "key" : "12345",
+        "name" : "Amrco Lopo",
+        "copy" : "1_2",
+        "total_score": 10
       },
     ...
 ]
