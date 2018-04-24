@@ -158,13 +158,33 @@
   - return : JSON[status, message, errors]
 - Récupérer les fichiers de notation
   - url : http://amc-api.fr/grading/
-  - parameters : [apikey]
+  - parameters : [apikey, export_csv_columns, export_ods_columns]
   - action de l'API : génère les fichiers csv et ods et renvoie les liens vers les fichiers
   - return : JSON[status, message, errors, data]
   - data : ```{
     'csv' : 'url d'action vers le fichier csv',
     'ods' : 'url d'action vers le fichier ods'
     }```
+
+- Récupérer la notation au format JSON
+  - url : http://amc-api.fr/grading/json
+  - parameters : [apikey, export_json_columns]
+  - action de l'API : génère les données de notation au format json
+  - return : JSON[status, message, errors, data]
+  - data : ```[{
+    'key' : '12345',
+    'name' : 'Amrco Lopo',
+    'copy' : '1_2'
+    'grading' : {
+          'total_score': 10,
+          'questions': [
+              {'id':87, 'score': 1},
+              ...
+          ]
+       }
+    },
+    ...
+   ]```
 - Récupérer les stats
   - url : http://amc-api.fr/grading/stats
   - parameters : [apikey]
