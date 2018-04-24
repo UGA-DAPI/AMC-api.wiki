@@ -70,7 +70,7 @@
 
 - Upload des copies
   - url : http://amc-api.fr/sheet/upload
-  - parameters : [apikey, sheets, has_photocopy, return_url]
+  - parameters : [apikey, sheets, return_url]
   - action de l'API : récupère le fichier et.... 
   - return : JSON[status, message, errors]
 
