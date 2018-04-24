@@ -171,20 +171,18 @@
   - parameters : [apikey, export_json_columns]
   - action de l'API : génère les données de notation au format json
   - return : JSON[status, message, errors, data]
-  - data : ```[{
-    'key' : '12345',
-    'name' : 'Amrco Lopo',
-    'copy' : '1_2'
-    'grading' : {
-          'total_score': 10,
-          'questions': [
-              {'id':87, 'score': 1},
-              ...
-          ]
-       }
-    },
+  - data : 
+```json
+[
+      {
+        'key' : '12345',
+        'name' : 'Amrco Lopo',
+        'copy' : '1_2',
+        'total_score': 10
+      },
     ...
-   ]```
+]
+```
 - Récupérer les stats
   - url : http://amc-api.fr/grading/stats
   - parameters : [apikey]
