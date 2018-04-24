@@ -37,7 +37,7 @@
   - return : JSON[status, message, errors]
 - Upload du fichier zip
   - url : http://amc-api.fr/quiz/upload/zip
-  - parameters : [apikey, zipfile]
+  - parameters : [apikey, file]
   - action de l'API : decode le fichier et l'enregistre dans le bon dossier
   - return : JSON[status, message, errors]
 
