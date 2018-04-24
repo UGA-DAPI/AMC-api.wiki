@@ -141,6 +141,7 @@
       data : ```[		
       {
       	"url":"captionurl (image du nom)",
+        "filecode":"1_2",
       	"idnumber":"lksjfdljsfd",
       	"type":"auto/manual/none"
       },
