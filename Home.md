@@ -216,7 +216,7 @@
 
   ]```
 
-### action download de fichiers
+### Servir les fichiers
 
 > à partir d'une url d'action construite dynamiquement on permet au client de télécharger certains fichiers
 
@@ -228,7 +228,14 @@
 
   - return : JSON[status, message, errors]
 
+> pour récupérer les images (miniatures des noms par exemple)
+  - url : /image/{apikey}/{filneame.jpg} 
 
+  - action de l'API : génère le lien vers le fichier
+
+  - return : JSON[status, message, errors, data]
+
+  - data : le lien vers l'image demandée
 
 
 
