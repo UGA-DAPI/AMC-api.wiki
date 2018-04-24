@@ -90,7 +90,7 @@
 
 - Suppression des copies non reconnues avec étudiant
 
-  - url : http://amc-api.fr/sheet/delete/unknown/student
+  - url : http://amc-api.fr/sheet/delete/unknown/sheet
 
   - parameters : [apikey, filecode]
 
@@ -111,7 +111,7 @@
   - data : ```{
     'recognized' : number
     'unrecognized': [
-    	'url1', 'url2', 'url3' ...
+    	'filecode1':'url1', 'filecode2':'url2', 'filecode3':'url3' ... ...
     ]
     }```
 
