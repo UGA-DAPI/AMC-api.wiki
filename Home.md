@@ -156,10 +156,15 @@
   - parameters : [apikey, grademax, graderounding, granularity]
   - action de l'API : lance la commande AMC correspondante
   - return : JSON[status, message, errors]
+- Créer les fichiers de notation
+  - url : http://amc-api.fr/grading/create
+  - parameters : [apikey, export_csv_columns, export_ods_columns]
+  - action de l'API : génère les fichiers csv et ods
+  - return : JSON[status, message, errors, data]
 - Récupérer les fichiers de notation
   - url : http://amc-api.fr/grading/
-  - parameters : [apikey, export_csv_columns, export_ods_columns]
-  - action de l'API : génère les fichiers csv et ods et renvoie les liens vers les fichiers
+  - parameters : [apikey]
+  - action de l'API : renvoie les liens vers les fichiers
   - return : JSON[status, message, errors, data]
   - data : ```{
     'csv' : 'url d'action vers le fichier csv',
