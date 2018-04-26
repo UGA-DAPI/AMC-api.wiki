@@ -54,9 +54,9 @@
   - action de l'API : renvoie les liens d'action pour visualiser les documents
   - return : JSON[status, message, data]
   - data : ```{
-    'subject' : 'action url to subject file',
+    'question' : 'action url to subject file',
     'catalog' : 'action url to catalog file',
-    'correction' : 'action url to correction file'
+    'solution' : 'action url to correction file'
     'zip' : 'action url to zip file'
     }```
 - Récupération du fichier de définition latex (prepare-source.tex) ?
